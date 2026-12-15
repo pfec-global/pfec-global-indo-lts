@@ -294,13 +294,16 @@ export default function AboutPFEC() {
                   : "0ms",
               }}
             >
-              <Image
-                src={map.src}
-                alt={map.alt}
-                width={300}
-                height={220}
-                className="h-auto w-full object-contain"
-              />
+              {/* Hover effect lives on this inner wrapper so the entrance delay above doesn't slow it down */}
+              <div className="group transition-transform duration-300 ease-out hover:-translate-y-2 hover:scale-105">
+                <Image
+                  src={map.src}
+                  alt={map.alt}
+                  width={300}
+                  height={220}
+                  className="h-auto w-full object-contain transition-[filter] duration-300 ease-out group-hover:brightness-110 group-hover:drop-shadow-[0_10px_22px_rgba(251,203,32,0.45)]"
+                />
+              </div>
             </div>
           ))}
         </div>

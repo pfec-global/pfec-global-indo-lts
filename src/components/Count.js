@@ -12,7 +12,7 @@ const countContent = {
       label: "students helped abroad",
     },
     {
-      value: 19,
+      value: 20,
       suffix: "+ years",
       heading: null,
       label: "of Expertise",
@@ -39,7 +39,7 @@ const countContent = {
       label: "mahasiswa dibantu kuliah di luar negeri",
     },
     {
-      value: 19,
+      value: 20,
       suffix: "+ tahun",
       heading: null,
       label: "pengalaman",

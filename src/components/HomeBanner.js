@@ -893,11 +893,11 @@ export default function HomeBanner() {
         #study-anniversary-hero {
           position: relative;
           width: 100%;
-          max-width: 1250px;
-          margin: 0 auto;
+          max-width: none;
+          margin: 0;
           overflow: hidden;
           isolation: isolate;
-          border-radius: 24px;
+          border-radius: 0;
 
           background: linear-gradient(
             180deg,
@@ -985,6 +985,11 @@ export default function HomeBanner() {
 
           gap: 30px;
           padding: 48px 7% 0;
+
+          /* Background is full screen; keep the text in a centred column */
+          width: 100%;
+          max-width: 1250px;
+          margin: 0 auto;
         }
 
         #study-anniversary-hero .hero-left {
@@ -1358,7 +1363,11 @@ export default function HomeBanner() {
 
         #study-anniversary-hero .destination-labels {
           position: absolute;
-          inset: 0;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: min(1250px, 100%);
+          transform: translateX(-50%);
 
           z-index: 30;
 
@@ -1869,6 +1878,7 @@ export default function HomeBanner() {
             position: relative;
 
             inset: auto;
+            transform: none;
 
             display: flex;
             flex-wrap: wrap;
