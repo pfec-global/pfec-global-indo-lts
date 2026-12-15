@@ -767,7 +767,7 @@ export default function HomeBanner() {
           <div className="anniversary">
             <div className="anniversary-logo">
               <img
-                src="https://pfecglobal.in/wp-content/uploads/2026/11/fether2.png"
+                src="/images/hero-img/fether2.webp"
                 className="anniversary-feather left-feather"
                 alt=""
                 decoding="async"
@@ -795,7 +795,7 @@ export default function HomeBanner() {
               </div>
 
               <img
-                src="https://pfecglobal.in/wp-content/uploads/2026/11/fether1.png"
+                src="/images/hero-img/fether1.webp"
                 className="anniversary-feather right-feather"
                 alt=""
                 decoding="async"
@@ -807,6 +807,15 @@ export default function HomeBanner() {
               onClick={handleCelebration}
               className="anniversary-button"
             >
+              <svg
+                className="anniversary-button-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M10 8.2v7.6l6-3.8z" fill="currentColor" />
+              </svg>
               Watch the Celebration
             </button>
           </div>
@@ -863,7 +872,7 @@ export default function HomeBanner() {
 
           <div className="hero-main-image">
             <img
-              src="https://pfecglobal.in/wp-content/uploads/2026/11/image-861.webp"
+              src="/images/hero-img/image-861.webp"
               alt="Study abroad graduate and international landmarks"
               fetchPriority="high"
               loading="eager"
@@ -1229,14 +1238,18 @@ export default function HomeBanner() {
         ========================================== */
 
         #study-anniversary-hero .anniversary-button {
+          position: relative;
+
           display: inline-flex;
           align-items: center;
           justify-content: center;
 
+          gap: 8px;
+
           margin-top: 12px;
           padding: 14px 20px;
 
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 211, 108, 0.35);
 
           border-radius: 13px;
 
@@ -1262,6 +1275,65 @@ export default function HomeBanner() {
           background: #29209a;
 
           transform: translateY(-3px);
+        }
+
+        /* Glow layer - fades in and out like a bulb */
+        #study-anniversary-hero .anniversary-button::before {
+          content: "";
+
+          position: absolute;
+          inset: -1px;
+
+          border: 1px solid rgba(255, 221, 140, 0.95);
+          border-radius: inherit;
+
+          box-shadow:
+            0 0 8px rgba(255, 211, 108, 0.9),
+            0 0 20px rgba(255, 200, 80, 0.6),
+            0 0 44px rgba(255, 180, 50, 0.35),
+            inset 0 0 12px rgba(255, 211, 108, 0.25);
+
+          opacity: 0.6;
+
+          pointer-events: none;
+          will-change: opacity;
+
+          animation: pfecBulbGlow 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+        }
+
+        #study-anniversary-hero .anniversary-button-icon {
+          display: block;
+
+          width: 18px;
+          min-width: 18px;
+          height: 18px;
+          flex-shrink: 0;
+
+          color: #ffd36c;
+
+          filter: drop-shadow(0 0 4px rgba(255, 211, 108, 0.7));
+
+          animation: pfecBulbIcon 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+        }
+
+        @keyframes pfecBulbGlow {
+          from {
+            opacity: 0.15;
+          }
+
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes pfecBulbIcon {
+          from {
+            opacity: 0.7;
+          }
+
+          to {
+            opacity: 1;
+          }
         }
 
         /* ==========================================
@@ -1813,6 +1885,8 @@ export default function HomeBanner() {
             align-items: center;
             justify-content: center;
 
+            gap: 7px;
+
             min-height: 44px;
 
             margin: 10px auto 0;
@@ -1827,6 +1901,12 @@ export default function HomeBanner() {
             text-align: center;
 
             white-space: nowrap;
+          }
+
+          #study-anniversary-hero .anniversary-button-icon {
+            width: 16px;
+            min-width: 16px;
+            height: 16px;
           }
 
           /* Mobile visual stage */
@@ -2056,6 +2136,85 @@ export default function HomeBanner() {
         /* ==========================================
            REDUCED MOTION ACCESSIBILITY
         ========================================== */
+
+        /* ==========================================
+           20 YEARS - LIGHT REFLECTION SWEEP
+           A white band of light passes across the gold
+           text. Kept after the responsive rules so it
+           applies on every screen size. Plays 3 times,
+           then rests on the gold colour.
+        ========================================== */
+
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+
+          #study-anniversary-hero .anniversary-number,
+          #study-anniversary-hero .anniversary-years {
+            background-repeat: no-repeat;
+            background-size: 300% 100%;
+            background-position: 100% 0;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            text-shadow: none;
+
+            animation: pfecShineSweep 3.5s ease-in-out 3;
+          }
+
+          #study-anniversary-hero .anniversary-number {
+            background-image: linear-gradient(
+              110deg,
+              #ffd36c 0%,
+              #ffd36c 42%,
+              #ffffff 50%,
+              #ffd36c 58%,
+              #ffd36c 100%
+            );
+
+            /* keeps the last digit from being cut by the negative letter spacing */
+            padding-right: 6px;
+            margin-right: -6px;
+
+            filter:
+              drop-shadow(0 3px 1px #b56a13)
+              drop-shadow(0 5px 12px rgba(255, 190, 50, 0.5));
+          }
+
+          #study-anniversary-hero .anniversary-years {
+            background-image: linear-gradient(
+              110deg,
+              #ffcf59 0%,
+              #ffcf59 42%,
+              #ffffff 50%,
+              #ffcf59 58%,
+              #ffcf59 100%
+            );
+
+            filter: drop-shadow(0 2px 5px #d58b19);
+
+            animation-delay: 0.15s;
+          }
+
+          /* pop once, then shine 3 times */
+          #study-anniversary-hero .anniversary-number.reached {
+            animation:
+              pfecAnniversaryPop 0.65s ease-out,
+              pfecShineSweep 3.5s ease-in-out 0.65s 3;
+          }
+        }
+
+        @keyframes pfecShineSweep {
+          0% {
+            background-position: 100% 0;
+          }
+
+          45%,
+          100% {
+            background-position: 0% 0;
+          }
+        }
 
         @media (prefers-reduced-motion: reduce) {
 
