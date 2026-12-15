@@ -37,6 +37,9 @@ const destinations = [
   { name: "Germany", flag: "🇩🇪", position: "germany" },
 ];
 
+const CELEBRATION_URL =
+  "https://celebration.pfecglobal.com/?utm_source=pfecglobal.id&utm_medium=referral&utm_campaign=celebration_2026&utm_content=homepage_banner";
+
 const palette = [
   "#FFD36C",
   "#FF557D",
@@ -752,9 +755,11 @@ export default function HomeBanner() {
             </p>
 
             <a
-              href="https://celebration.pfecglobal.com/?utm_source=pfecglobal.id&utm_medium=referral&utm_campaign=celebration_2026&utm_content=homepage_banner"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(new Event("open-consultation-popup"));
+              }}
               className="hero-cta"
             >
               Book Free Consultation
@@ -802,8 +807,11 @@ export default function HomeBanner() {
               />
             </div>
 
-            <button
-              type="button"
+            {/* Opens the celebration site in a new tab and plays the fireworks here */}
+            <a
+              href={CELEBRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={handleCelebration}
               className="anniversary-button"
             >
@@ -817,7 +825,7 @@ export default function HomeBanner() {
                 <path d="M10 8.2v7.6l6-3.8z" fill="currentColor" />
               </svg>
               Watch the Celebration
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1256,6 +1264,7 @@ export default function HomeBanner() {
           background: rgba(10, 5, 60, 0.85);
 
           color: #ffffff !important;
+          text-decoration: none !important;
 
           font-size: 14px;
           font-weight: 400;
